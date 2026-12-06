@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Product Search</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h2>Product Search</h2>
+
+    <input type="text" id="search" placeholder="Search products...">
+
+    <p id="loading" style="display:none;">Loading...</p>
+    <div id="results"></div>
+
+    <script>
+    $(document).ready(function() {
+
+        $("#search").on("input", function() {
+
+            let value = $(this).val();
+
+            if (value.trim() === "") {
+                $("#results").empty();
+                return;
+            }
+
+            // Show loading
+            $("#loading").show();
+
+            // GET request
+            $.ajax({
+                url: "http://localhost:3000/products",
+                method: "GET",
+                data: { q: value },
+
+                success: function(products) {
+
+                    $("#results").empty();
+
+                    if (products.length === 0) {
+                        $("#results").html("No products found");
+                    }
+                    else {
+                        products.forEach(function(product) {
+
+                            $("#results").append(`
+                                <div>
+                                    <img src="${product.image}"
+                                         width="100">
+                                    <h3>${product.name}</h3>
+                                    <p>Price: ₹${product.price}</p>
+                                </div>
+                                <hr>
+                            `);
+
+                        });
+                    }
+                },
+
+                error: function() {
+                    $("#results").text("Error loading products");
+                },
+
+                complete: function() {
+                    $("#loading").hide();
+                }
+            });
+
+        });
+
+    });
+    </script>
+
+</body>
+</html>

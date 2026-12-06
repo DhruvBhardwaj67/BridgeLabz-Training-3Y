@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi API Dashboard</title>
+</head>
+<body>
+
+    <h2>Dashboard</h2>
+
+    <div id="dashboard">
+        <p id="users">Loading users...</p>
+        <p id="orders">Loading orders...</p>
+        <p id="products">Loading products...</p>
+    </div>
+
+    <p id="warning" style="color:red;"></p>
+
+    <script>
+
+    // 1. Fetch all APIs simultaneously
+    Promise.all([
+
+        fetch("http://localhost:3000/users")
+            .then(res => {
+                if (!res.ok) throw new Error("Users API failed");
+                return res.json();
+            })
+            .catch(() => null),
+
+        fetch("http://localhost:3000/orders")
+            .then(res => {
+                if (!res.ok) throw new Error("Orders API failed");
+                return res.json();
+            })
+            .catch(() => null),
+
+        fetch("http://localhost:3000/products")
+            .then(res => {
+                if (!res.ok) throw new Error("Products API failed");
+                return res.json();
+            })
+            .catch(() => null)
+
+    ])
+
+    .then(function(data) {
+
+        let users = data[0];
+        let orders = data[1];
+        let products = data[2];
+
+        // 2. Display total counts
+        document.getElementById("users").innerText =
+            "Total Users: " + (users ? users.length : "Unavailable");
+
+        document.getElementById("orders").innerText =
+            "Total Orders: " + (orders ? orders.length : "Unavailable");
+
+        document.getElementById("products").innerText =
+            "Total Products: " + (products ? products.length : "Unavailable");
+
+        // 3. Show warning if any API fails
+        if (!users || !orders || !products) {
+
+            document.getElementById("warning").innerText =
+                "Some data could not be loaded.";
+
+        }
+
+    })
+
+    .catch(function(error) {
+
+        document.getElementById("warning").innerText =
+            "Dashboard loading failed.";
+
+    });
+
+    </script>
+
+</body>
+</html>
