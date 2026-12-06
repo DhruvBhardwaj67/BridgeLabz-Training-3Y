@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h2>Task Manager</h2>
+
+    <select id="filter">
+        <option value="all">All Tasks</option>
+        <option value="low">Low Priority</option>
+        <option value="medium">Medium Priority</option>
+        <option value="high">High Priority</option>
+        <option value="completed">Completed</option>
+    </select>
+
+    <div id="tasks"></div>
+
+    <script>
+    $(document).ready(function() {
+
+        // 1. Load tasks
+        function loadTasks(filter = "all") {
+
+            let params = {};
+
+            if (filter === "completed") {
+                params.completed = true;
+            }
+            else if (filter !== "all") {
+                params.priority = filter;
+            }
+
+            $.ajax({
+
+                url: "http://localhost:3000/tasks",
+                method: "GET",
+                data: params,
+
+                success: function(tasks) {
+
+                    $("#tasks").empty();
+
+                    tasks.forEach(function(task) {
+
+                        $("#tasks").append(`
+                            <div>
+                                <h3>${task.title}</h3>
+
+                                <p>Priority: ${task.priority}</p>
+
+                                <label>
+                                    <input type="checkbox"
+                                        class="complete"
+                                        data-id="${task.id}"
+                                        ${task.completed ? "checked" : ""}>
+                                    Completed
+                                </label>
+                            </div>
+                            <hr>
+                        `);
+
+                    });
+
+                },
+
+                error: function() {
+                    $("#tasks").text("Error loading tasks");
+                }
+
+            });
+        }
+
+        // 2. Filter tasks
+        $("#filter").change(function() {
+
+            loadTasks($(this).val());
+
+        });
+
+        // 3. Toggle completed status using PATCH
+        $("#tasks").on("change", ".complete", function() {
+
+            let checkbox = $(this);
+
+            let id = checkbox.data("id");
+
+            let newStatus = checkbox.is(":checked");
+
+            let oldStatus = !newStatus;
+
+            checkbox.prop("disabled", true);
+
+            $.ajax({
+
+                url: "http://localhost:3000/tasks/" + id,
+                method: "PATCH",
+
+                contentType: "application/json",
+
+                data: JSON.stringify({
+                    completed: newStatus
+                }),
+
+                success: function() {
+                    loadTasks($("#filter").val());
+                },
+
+                error: function() {
+
+                    checkbox.prop("checked", oldStatus);
+
+                    alert("Failed to update task");
+
+                },
+
+                complete: function() {
+                    checkbox.prop("disabled", false);
+                }
+
+            });
+
+        });
+
+        // Initial loading
+        loadTasks();
+
+    });
+    </script>
+
+</body>
+</html>
