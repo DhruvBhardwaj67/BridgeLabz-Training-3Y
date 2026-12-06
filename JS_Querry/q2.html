@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Highlight</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        .product {
+            border: 1px solid black;
+            padding: 15px;
+            margin: 10px;
+            width: 200px;
+        }
+
+        .highlight {
+            background-color: lightblue;
+        }
+
+        .selected {
+            color: red;
+            font-weight: bold;
+        }
+
+        .product[data-discount="yes"] {
+            border: 3px solid green;
+        }
+
+        .details {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="product" data-stock="yes" data-discount="yes">
+        <h3>Laptop</h3>
+        <p class="details">8GB RAM, 512GB SSD - ₹50,000</p>
+        <button class="favorite">♥ Favorite</button>
+    </div>
+
+    <div class="product" data-stock="no" data-discount="no">
+        <h3>Mobile</h3>
+        <p class="details">128GB Storage - ₹20,000</p>
+        <button class="favorite">♥ Favorite</button>
+    </div>
+
+    <script>
+    $(document).ready(function() {
+
+        // 1. Highlight product on click
+        $(".product").click(function() {
+            $(this).toggleClass("highlight");
+
+            // 5. Check stock using data attribute
+            if ($(this).data("stock") == "no") {
+                alert("Sorry! Product is out of stock.");
+            }
+        });
+
+        // 2. Show details on hover
+        $(".product").hover(
+            function() {
+                $(this).find(".details").show();
+            },
+            function() {
+                $(this).find(".details").hide();
+            }
+        );
+
+        // 3. Favorite button
+        $(".favorite").click(function(event) {
+            event.stopPropagation();
+            $(this).toggleClass("selected");
+        });
+
+    });
+    </script>
+
+</body>
+</html>

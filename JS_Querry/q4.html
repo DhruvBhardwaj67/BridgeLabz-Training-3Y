@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Offers</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        .banner {
+            background-color: orange;
+            padding: 30px;
+            margin: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="banner1" class="banner">50% OFF - Special Offer 1</div>
+    <div id="banner2" class="banner">40% OFF - Special Offer 2</div>
+    <div id="banner3" class="banner">30% OFF - Special Offer 3</div>
+
+    <button id="hide">Hide</button>
+    <button id="show">Show</button>
+    <button id="up">Slide Up</button>
+    <button id="down">Slide Down</button>
+    <button id="fadeout">Fade Out</button>
+    <button id="fadein">Fade In</button>
+
+    <script>
+    $(document).ready(function() {
+
+        // 1. Hide specific banner
+        $("#hide").click(function() {
+            $("#banner1").hide();
+        });
+
+        // 2. Show hidden banner
+        $("#show").click(function() {
+            $("#banner1").show();
+        });
+
+        // 3. Slide Up
+        $("#up").click(function() {
+            $(".banner").slideUp();
+        });
+
+        // Slide Down
+        $("#down").click(function() {
+            $(".banner").slideDown();
+        });
+
+        // 4. Fade Out
+        $("#fadeout").click(function() {
+            $(".banner").fadeOut(1000);
+        });
+
+        // Fade In
+        $("#fadein").click(function() {
+            $(".banner").fadeIn(1000);
+        });
+
+        // 5. Automatically rotate banners every 5 seconds
+        let banners = $(".banner");
+        let index = 0;
+
+        banners.hide();
+        banners.eq(index).fadeIn();
+
+        setInterval(function() {
+
+            banners.eq(index).fadeOut(500, function() {
+
+                index = (index + 1) % banners.length;
+
+                banners.eq(index).fadeIn(500);
+
+            });
+
+        }, 5000);
+
+    });
+    </script>
+
+</body>
+</html>
