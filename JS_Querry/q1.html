@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome Page</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h1 id="greeting"></h1>
+
+    <p id="welcome">Welcome to our website! Have a great day.</p>
+
+    <button id="change">Change Greeting</button>
+    <button id="toggle">Toggle Welcome</button>
+
+    <script>
+    $(document).ready(function() {
+
+        // 1. Personalized greeting
+        let hour = new Date().getHours();
+
+        if (hour < 12) {
+            $("#greeting").text("Good Morning!");
+        }
+        else if (hour < 17) {
+            $("#greeting").text("Good Afternoon!");
+        }
+        else {
+            $("#greeting").text("Good Evening!");
+        }
+
+        // 2. Change greeting
+        $("#change").click(function() {
+            $("#greeting").text("Believe in yourself! Keep going!");
+        });
+
+        // 3. Toggle welcome message
+        $("#toggle").click(function() {
+            $("#welcome").toggle();
+        });
+
+        // 4. Alert when greeting is clicked
+        $("#greeting").click(function() {
+            alert("Welcome! Have a wonderful day!");
+        });
+
+    });
+    </script>
+
+</body>
+</html>

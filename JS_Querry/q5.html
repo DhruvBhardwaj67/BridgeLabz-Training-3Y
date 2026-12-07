@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Directory</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        .department {
+            border: 2px solid black;
+            padding: 15px;
+            margin: 15px;
+        }
+
+        .employee {
+            background-color: lightgray;
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .highlight {
+            background-color: yellow;
+        }
+
+        .contact {
+            display: none;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Team Members Directory</h2>
+
+    <button id="collapse">Collapse / Expand Team</button>
+    <button id="random">Select Random Employee</button>
+
+    <div class="department">
+
+        <h3 class="dept-title">IT Department</h3>
+
+        <div class="members">
+
+            <div class="employee" data-id="m1">
+                Manager: Rahul
+            </div>
+            <p class="contact">Email: rahul@gmail.com</p>
+
+            <div class="employee" data-manager="m1">
+                Employee: Aman
+            </div>
+            <p class="contact">Email: aman@gmail.com</p>
+
+            <div class="employee" data-manager="m1">
+                Employee: Priya
+            </div>
+            <p class="contact">Email: priya@gmail.com</p>
+
+            <div class="employee" data-manager="m1">
+                Employee: Rohit
+            </div>
+            <p class="contact">Email: rohit@gmail.com</p>
+
+        </div>
+
+    </div>
+
+    <div class="department">
+
+        <h3 class="dept-title">HR Department</h3>
+
+        <div class="members">
+
+            <div class="employee" data-id="m2">
+                Manager: Neha
+            </div>
+            <p class="contact">Email: neha@gmail.com</p>
+
+            <div class="employee" data-manager="m2">
+                Employee: Karan
+            </div>
+            <p class="contact">Email: karan@gmail.com</p>
+
+            <div class="employee" data-manager="m2">
+                Employee: Simran
+            </div>
+            <p class="contact">Email: simran@gmail.com</p>
+
+        </div>
+
+    </div>
+
+    <script>
+    $(document).ready(function() {
+
+        // 1. Click manager to highlight direct reports
+        $(".employee[data-id]").click(function() {
+
+            let id = $(this).data("id");
+
+            $(".employee").removeClass("highlight");
+
+            $('.employee[data-manager="' + id + '"]')
+                .addClass("highlight");
+
+        });
+
+        // 2. Hover employee to show contact using next()
+        $(".employee").hover(
+            function() {
+                $(this).next(".contact").show();
+            },
+            function() {
+                $(this).next(".contact").hide();
+            }
+        );
+
+        // 3. Click department to change background
+        $(".dept-title").click(function() {
+
+            $(this).next(".members")
+                   .children(".employee")
+                   .css("background-color", "lightgreen");
+
+        });
+
+        // 4. Select random employee and highlight siblings
+        $("#random").click(function() {
+
+            let employees = $(".employee");
+            let randomIndex = Math.floor(
+                Math.random() * employees.length
+            );
+
+            let selected = employees.eq(randomIndex);
+
+            $(".employee").removeClass("highlight");
+
+            selected.parent()
+                    .children(".employee")
+                    .not(selected)
+                    .addClass("highlight");
+
+        });
+
+        // 5. Collapse / Expand team using parent() and find()
+        $("#collapse").click(function() {
+
+            $(this).parent()
+                   .find(".members")
+                   .slideToggle();
+
+        });
+
+    });
+    </script>
+
+</body>
+</html>

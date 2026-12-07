@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive FAQ</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        .question {
+            background-color: lightgray;
+            padding: 12px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .answer {
+            display: none;
+            padding: 10px;
+        }
+
+        .active {
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq">
+        <h3 class="question">What is jQuery?</h3>
+        <div class="answer">
+            <p>jQuery is a JavaScript library.</p>
+            <input type="text" placeholder="Enter your answer">
+        </div>
+    </div>
+
+    <div class="faq">
+        <h3 class="question">What is JavaScript?</h3>
+        <div class="answer">
+            <p>JavaScript is a programming language.</p>
+            <input type="text" placeholder="Enter your answer">
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function() {
+
+        // 1. Toggle answer
+        $(".question").click(function() {
+            $(this).next(".answer").slideToggle();
+        });
+
+        // 2. Hover effect
+        $(".question").hover(
+            function() {
+                $(this).css("color", "red");
+            },
+            function() {
+                $(this).css("color", "black");
+            }
+        );
+
+        // 3. Double click to collapse all answers
+        $(".question").dblclick(function() {
+            $(".answer").slideUp();
+        });
+
+        // 4. Focus on input
+        $(".answer input").focus(function() {
+            $(this).closest(".faq")
+                   .find(".question")
+                   .css("background-color", "yellow");
+        });
+
+        // 5. Blur from input
+        $(".answer input").blur(function() {
+            $(this).closest(".faq")
+                   .find(".question")
+                   .css("background-color", "lightgray");
+        });
+
+    });
+    </script>
+
+</body>
+</html>
